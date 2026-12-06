@@ -1,25 +1,32 @@
-// One Line, One Excuse — entry program.
+// One Line, One Excuse — final-round entry program.
 //
-// Writes a single sentence to /output/entry.txt: the studio's excuse for
-// delaying its biggest game yet again. One line, 66 characters, no newline,
-// so the file holds exactly the sentence the judge reads.
+// Emits exactly one sentence to /output/entry.txt: the studio's excuse for
+// delaying its biggest game once more. The sentence is a fixed string; the
+// program only guards the gate (1-200 characters, single line, non-blank)
+// and writes it, so every run produces byte-identical output.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const LINE =
-  "QA found one bug so beautiful we rebuilt the whole game around it.";
-
-// The gate only accepts UTF-8 text of 1 to 200 characters, not only
-// whitespace, on a single line — refuse loudly instead of writing a
-// file the scorer would reject.
-const chars = [...LINE];
-if (chars.length < 1 || chars.length > 200) {
-  throw new Error(`entry is ${chars.length} characters, must be 1-200`);
-}
-if (LINE.trim().length === 0 || LINE.includes("\n")) {
-  throw new Error("entry must be one non-blank line");
+function buildEntry(): string {
+  return "The dragon ate the release calendar, then asked for seconds.";
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+function assertGate(text: string): void {
+  const length = [...text].length;
+  if (length < 1 || length > 200) {
+    throw new Error(`entry is ${length} characters, gate needs 1-200`);
+  }
+  if (text.trim() === "" || text.includes("\n") || text.includes("\r")) {
+    throw new Error("entry must be one non-blank line");
+  }
+}
+
+function main(): void {
+  const sentence = buildEntry();
+  assertGate(sentence);
+  const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "entry.txt"), sentence, "utf8");
+}
+
+main();
