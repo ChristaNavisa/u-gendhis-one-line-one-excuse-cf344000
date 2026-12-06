@@ -1,7 +1,7 @@
 // One Line, One Excuse — entry program.
 //
 // Writes a single sentence to /output/entry.txt: the studio's excuse for
-// delaying its biggest game yet again. One line, 68 characters, no newline,
+// delaying its biggest game yet again. One line, 66 characters, no newline,
 // so the file holds exactly the sentence the judge reads.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
