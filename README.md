@@ -17,4 +17,6 @@ Run it with Node 22+:
 MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
 ```
 
+Without `MAKEFUN_OUTPUT_DIR` it writes to `/output/entry.txt` instead.
+
 The program is deterministic: every run writes the same 60 bytes.
